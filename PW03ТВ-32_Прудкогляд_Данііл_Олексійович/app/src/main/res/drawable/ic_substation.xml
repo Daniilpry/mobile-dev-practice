@@ -1,0 +1,10 @@
+<!-- Проста векторна піктограма підстанції (опора ЛЕП + блискавка). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="96" android:viewportHeight="96">
+    <path android:fillColor="#1565C0" android:pathData="M8,84h80v6H8z"/>
+    <path android:fillColor="#1565C0" android:pathData="M44,30h8v54h-8z"/>
+    <path android:fillColor="#1565C0" android:pathData="M20,40h56v6H20z"/>
+    <path android:fillColor="#1565C0" android:pathData="M28,56h40v6H28z"/>
+    <path android:fillColor="#FFB300" android:pathData="M52,4L36,26h10L42,40l18,-24H50z"/>
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Каталоги filesDir, доступні через FileProvider: фото/документи (attachments) та PDF-звіти (reports). -->
+<paths>
+    <files-path name="attachments" path="attachments/" />
+    <files-path name="reports" path="reports/" />
+</paths>
