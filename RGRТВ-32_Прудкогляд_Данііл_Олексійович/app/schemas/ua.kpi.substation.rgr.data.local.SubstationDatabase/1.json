@@ -1,0 +1,313 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "b7306190e904bcfb15c05f398b0e60cc",
+    "entities": [
+      {
+        "tableName": "measurements",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `u1` REAL NOT NULL, `u2` REAL NOT NULL, `p1` REAL NOT NULL, `p2` REAL NOT NULL, `q1` REAL NOT NULL, `q2` REAL NOT NULL, `t1LoadPct` REAL NOT NULL, `t2LoadPct` REAL NOT NULL, `t1Oil` REAL NOT NULL, `t2Oil` REAL NOT NULL, `tap1` INTEGER NOT NULL, `tap2` INTEGER NOT NULL, `t1On` INTEGER NOT NULL, `t2On` INTEGER NOT NULL, `frequency` REAL NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestamp",
+            "columnName": "timestamp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "u1",
+            "columnName": "u1",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "u2",
+            "columnName": "u2",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "p1",
+            "columnName": "p1",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "p2",
+            "columnName": "p2",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "q1",
+            "columnName": "q1",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "q2",
+            "columnName": "q2",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "t1LoadPct",
+            "columnName": "t1LoadPct",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "t2LoadPct",
+            "columnName": "t2LoadPct",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "t1Oil",
+            "columnName": "t1Oil",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "t2Oil",
+            "columnName": "t2Oil",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tap1",
+            "columnName": "tap1",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tap2",
+            "columnName": "tap2",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "t1On",
+            "columnName": "t1On",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "t2On",
+            "columnName": "t2On",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frequency",
+            "columnName": "frequency",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_measurements_timestamp",
+            "unique": false,
+            "columnNames": [
+              "timestamp"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_measurements_timestamp` ON `${TABLE_NAME}` (`timestamp`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "events",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `severity` TEXT NOT NULL, `category` TEXT NOT NULL, `code` TEXT NOT NULL, `message` TEXT NOT NULL, `acknowledged` INTEGER NOT NULL, `ackTimestamp` INTEGER)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestamp",
+            "columnName": "timestamp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "severity",
+            "columnName": "severity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "code",
+            "columnName": "code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "message",
+            "columnName": "message",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "acknowledged",
+            "columnName": "acknowledged",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ackTimestamp",
+            "columnName": "ackTimestamp",
+            "affinity": "INTEGER",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_events_timestamp",
+            "unique": false,
+            "columnNames": [
+              "timestamp"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_events_timestamp` ON `${TABLE_NAME}` (`timestamp`)"
+          },
+          {
+            "name": "index_events_severity",
+            "unique": false,
+            "columnNames": [
+              "severity"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_events_severity` ON `${TABLE_NAME}` (`severity`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "settings",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `abrEnabled` INTEGER NOT NULL, `abrUndervoltageKv` REAL NOT NULL, `abrDelaySec` INTEGER NOT NULL, `rpnEnabled` INTEGER NOT NULL, `rpnSetpointKv` REAL NOT NULL, `rpnDeadbandKv` REAL NOT NULL, `rpnDelaySec` INTEGER NOT NULL, `uMinKv` REAL NOT NULL, `uMaxKv` REAL NOT NULL, `overloadPercent` REAL NOT NULL, `oilTempMaxC` REAL NOT NULL, `frequencyDeviationHz` REAL NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "abrEnabled",
+            "columnName": "abrEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "abrUndervoltageKv",
+            "columnName": "abrUndervoltageKv",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "abrDelaySec",
+            "columnName": "abrDelaySec",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rpnEnabled",
+            "columnName": "rpnEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rpnSetpointKv",
+            "columnName": "rpnSetpointKv",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rpnDeadbandKv",
+            "columnName": "rpnDeadbandKv",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rpnDelaySec",
+            "columnName": "rpnDelaySec",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uMinKv",
+            "columnName": "uMinKv",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uMaxKv",
+            "columnName": "uMaxKv",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "overloadPercent",
+            "columnName": "overloadPercent",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "oilTempMaxC",
+            "columnName": "oilTempMaxC",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frequencyDeviationHz",
+            "columnName": "frequencyDeviationHz",
+            "affinity": "REAL",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b7306190e904bcfb15c05f398b0e60cc')"
+    ]
+  }
+}
